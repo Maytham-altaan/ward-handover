@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسليم الردهة | إدارة التجهيزات والخفارات</title>
+<meta name="description" content="إدارة قوائم التدقيق والتسليم والصيانة للردهات والطوابق">
+<meta name="theme-color" content="#087d6d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23087d6d'/%3E%3Cpath d='M78 44h36v34h34v36h-34v34H78v-34H44V78h34z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{color:#183331;background:#f4f7f5;font-family:Tahoma,Arial,sans-serif;--g:#087e70;--line:#e1e9e4}
+*{box-sizing:border-box}
+body{margin:0;background:#fff}
+main{max-width:1000px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #dfe7e2;justify-content:space-between;align-items:center;padding:24px 0;display:flex;gap:12px;flex-wrap:wrap}
+.brand{color:var(--g);gap:12px;font-size:22px;font-weight:700;display:flex;align-items:center}
+.brand small{color:#71857f;margin-top:6px;font-size:11px;display:block;font-weight:400}
+.button{display:inline-block;border:1px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:10px 16px;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.button.primary{background:var(--g);color:#fff}
+.button.small{padding:6px 10px;font-size:12px}
+.button.danger{border-color:#c0392b;color:#c0392b}
+.hero{padding:30px 0 20px}
+.publichero{max-width:700px;padding:70px 0}
+.publichero h1{font-size:43px;line-height:1.35;margin:16px 0}
+.publichero p{max-width:560px;font-size:17px;color:#4a5e59}
+.publichero small{color:#6e887b;margin-top:15px;display:block}
+.publichero .button{margin-top:20px}
+.pill{color:#14765f;background:#e3f1eb;border-radius:30px;padding:7px 13px;font-size:12px;display:inline-block}
+.pill.confirmed,.pill.resolved,.pill.active{color:#237c4e;background:#e0f3e7}
+.pill.submitted,.pill.pending,.pill.progress{color:#9f7421;background:#fff4da}
+.pill.draft{color:#718476;background:#edf1ee}
+.pill.high{color:#b3261e;background:#fde7e5}
+.stats{grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0;display:grid}
+.stats>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px}
+.stats b{font-size:30px;display:block;color:var(--g)}
+.stats h3{margin:6px 0}
+.stats p{color:#6b8478;font-size:13px;margin:0}
+footer{color:#8c9e95;padding:25px 0 40px;font-size:12px;border-top:1px solid #dfe7e2;margin-top:30px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+nav button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:13px}
+nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{border:1px solid #cfd9d4;border-radius:8px;padding:9px 10px;font-family:inherit;font-size:14px;background:#fff;min-width:0}
+textarea{width:100%;min-height:70px}
+label.chk{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #eef2ef;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--g)}
+label.chk.done{color:#718476;text-decoration:line-through}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:start;padding:9px 6px;border-bottom:1px solid #eef2ef;vertical-align:top}
+th{color:#6b8478;font-weight:600}
+h2{font-size:20px;margin:0 0 10px}
+.muted{color:#71857f;font-size:12px}
+.log{font-size:12px;color:#4a5e59;margin:4px 0 0;padding-inline-start:16px}
+.hidden{display:none}
+@media(max-width:700px){.stats{grid-template-columns:1fr;gap:8px}.stats>div{padding:15px}.publichero{padding:40px 0}table{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">✚ <span>تسليم الردهة<small>نظام إدارة التجهيزات والخفارات</small></span></div>
+  <div class="row">
+    <span id="who" class="muted"></span>
+    <button class="button primary" id="loginBtn">دخول الموظفين</button>
+    <button class="button hidden" id="logoutBtn">خروج</button>
+  </div>
+</header>
+
+<!-- Landing -->
+<div id="landing">
+  <section class="hero publichero">
+    <span class="pill">من الفحص اليومي إلى متابعة الإصلاح</span>
+    <h1>خفارة واضحة.<br>تجهيزات جاهزة.</h1>
+    <p>مساحة واحدة لتدقيق تجهيزات الردهات، تسليم الخفارات، ومتابعة النواقص والأعطال حتى إغلاقها.</p>
+    <button class="button primary" onclick="login()">تسجيل الدخول ←</button>
+    <small>باسم الموظف فقط · البيانات تُحفظ على هذا الجهاز</small>
+  </section>
+  <div class="stats">
+    <div><b>٠١</b><h3>فحص وتسليم</h3><p>قائمة خاصة بكل ردهة، ومسودات محفوظة، وتأكيد استلام باسم الموظف.</p></div>
+    <div><b>٠٢</b><h3>متابعة الأعطال</h3><p>بلاغات بأولوية محددة ومسؤول متابعة وسجل للإصلاح.</p></div>
+    <div><b>٠٣</b><h3>رؤية مشتركة</h3><p>تقارير ولوحة متابعة للردهات والطوابق، مع صلاحيات حسب الدور.</p></div>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <nav>
+    <button data-v="dash" class="on">لوحة المتابعة</button>
+    <button data-v="check">فحص وتسليم</button>
+    <button data-v="faults">الأعطال</button>
+    <button data-v="log">سجل التسليم</button>
+    <button data-v="admin">الردهات والقوائم</button>
+  </nav>
+  <div id="view"></div>
+</div>
+
+<footer>السجلات متاحة للموظفين المعتمدين فقط. لا تُدخل بيانات المرضى في هذا النظام.</footer>
+</main>
+
+<script>
+// ponytail: localStorage is the whole backend. Swap save()/load() for a fetch to Supabase when two devices must share data.
+const KEY='ward-handover';
+const DEFAULT={
+  user:null,
+  wards:[{id:'w1',name:'ردهة الباطنية',floor:'الطابق الأول'},{id:'w2',name:'ردهة الجراحة',floor:'الطابق الثاني'}],
+  items:['جهاز ضغط الدم','مقياس السكر + أشرطة','عربة الطوارئ مكتملة','أسطوانة أوكسجين مملوءة','جهاز الشفط يعمل','مضخة التسريب','الإنارة والمراوح','نظافة الردهة','أدوية الطوارئ في مكانها'],
+  drafts:{},      // wardId -> {checked:[], notes}
+  handovers:[],   // {id,ward,by,to,at,checked,total,missing,notes}
+  faults:[]       // {id,ward,desc,priority,assignee,status,at,log:[]}
+};
+let S=load();
+function load(){try{return Object.assign({},DEFAULT,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return {...DEFAULT}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const uid=()=>Math.random().toString(36).slice(2,8);
+const now=()=>new Date().toLocaleString('ar-IQ',{hour12:true});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wardName=id=>(S.wards.find(w=>w.id===id)||{}).name||'—';
+const PRI={high:'عالية',mid:'متوسطة',low:'منخفضة'};
+const ST={open:'مفتوح',progress:'قيد الإصلاح',resolved:'مُغلق'};
+const STC={open:'high',progress:'progress',resolved:'resolved'};
+
+// ---- auth (name only) ----
+function login(){
+  const n=prompt('اسم الموظف:',S.user?.name||'');if(!n)return;
+  const role=confirm('هل أنت مسؤول (رئيس ردهة/صيانة)؟\nموافق = مسؤول، إلغاء = موظف')?'admin':'staff';
+  S.user={name:n.trim(),role};save();render();
+}
+function logout(){S.user=null;save();render()}
+document.getElementById('loginBtn').onclick=login;
+document.getElementById('logoutBtn').onclick=logout;
+
+// ---- views ----
+let view='dash';
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;render()}};
+function render(){
+  const u=S.user;
+  document.getElementById('landing').classList.toggle('hidden',!!u);
+  document.getElementById('app').classList.toggle('hidden',!u);
+  document.getElementById('loginBtn').classList.toggle('hidden',!!u);
+  document.getElementById('logoutBtn').classList.toggle('hidden',!u);
+  document.getElementById('who').textContent=u?`${u.name} · ${u.role==='admin'?'مسؤول':'موظف'}`:'';
+  if(!u)return;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  document.getElementById('view').innerHTML=({dash,check,faults,log,admin})[view]();
+}
+
+function dash(){
+  const open=S.faults.filter(f=>f.status!=='resolved');
+  const today=new Date().toDateString();
+  const rows=S.wards.map(w=>{
+    const h=S.handovers.filter(x=>x.ward===w.id)[0];
+    const f=open.filter(x=>x.ward===w.id).length;
+    const d=S.drafts[w.id];
+    return `<tr><td><b>${esc(w.name)}</b><div class="muted">${esc(w.floor)}</div></td>
+      <td>${h?`<span class="pill confirmed">${h.checked}/${h.total}</span><div class="muted">${esc(h.at)} · ${esc(h.by)} ← ${esc(h.to)}</div>`:'<span class="pill draft">لا يوجد</span>'}</td>
+      <td>${d?'<span class="pill pending">مسودة محفوظة</span>':'—'}</td>
+      <td>${f?`<span class="pill high">${f}</span>`:'<span class="pill resolved">٠</span>'}</td></tr>`}).join('');
+  return `<div class="stats">
+    <div><b>${S.wards.length}</b><h3>ردهة</h3><p>مسجلة في النظام</p></div>
+    <div><b>${S.handovers.filter(h=>new Date(h.ts).toDateString()===today).length}</b><h3>تسليم اليوم</h3><p>عمليات مؤكدة</p></div>
+    <div><b>${open.length}</b><h3>أعطال مفتوحة</h3><p>${open.filter(f=>f.priority==='high').length} بأولوية عالية</p></div>
+  </div>
+  <div class="card"><h2>حالة الردهات</h2><table><tr><th>الردهة</th><th>آخر تسليم</th><th>مسودة</th><th>أعطال</th></tr>${rows}</table></div>`;
+}
+
+let curWard=null;
+function check(){
+  curWard=curWard||S.wards[0]?.id; if(!curWard)return '<div class="card">أضف ردهة أولاً من «الردهات والقوائم».</div>';
+  const d=S.drafts[curWard]||{checked:[],notes:''};
+  const opts=S.wards.map(w=>`<option value="${w.id}" ${w.id===curWard?'selected':''}>${esc(w.name)}</option>`).join('');
+  const list=S.items.map((it,i)=>`<label class="chk ${d.checked.includes(i)?'done':''}"><input type="checkbox" ${d.checked.includes(i)?'checked':''} onchange="tick(${i},this.checked)">${esc(it)}</label>`).join('');
+  return `<div class="card"><div class="row"><h2 style="margin:0">فحص الردهة</h2><select onchange="curWard=this.value;render()">${opts}</select>
+    <span class="pill draft">${d.checked.length}/${S.items.length}</span></div>
+    <div style="margin:12px 0">${list}</div>
+    <textarea placeholder="ملاحظات / نواقص" oninput="noteDraft(this.value)">${esc(d.notes)}</textarea>
+    <div class="row" style="margin-top:12px">
+      <input id="toName" placeholder="اسم الموظف المستلم" style="flex:1">
+      <button class="button primary" onclick="confirmHandover()">تأكيد التسليم</button>
+      <button class="button" onclick="clearDraft()">مسح المسودة</button>
+    </div><p class="muted">المسودة تُحفظ تلقائياً. التأكيد يسجّل التسليم باسمك واسم المستلم ويُفرغ القائمة.</p></div>`;
+}
+function draft(){return S.drafts[curWard]||(S.drafts[curWard]={checked:[],notes:''})}
+function tick(i,on){const d=draft();d.checked=on?[...new Set([...d.checked,i])]:d.checked.filter(x=>x!==i);save();render()}
+function noteDraft(v){draft().notes=v;save()}
+function clearDraft(){delete S.drafts[curWard];save();render()}
+function confirmHandover(){
+  const to=document.getElementById('toName').value.trim();if(!to)return alert('أدخل اسم المستلم');
+  const d=draft();
+  S.handovers.unshift({id:uid(),ward:curWard,by:S.user.name,to,at:now(),ts:Date.now(),checked:d.checked.length,total:S.items.length,
+    missing:S.items.filter((_,i)=>!d.checked.includes(i)),notes:d.notes});
+  delete S.drafts[curWard];save();view='log';render();
+}
+
+function faults(){
+  const opts=S.wards.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');
+  const rows=S.faults.map(f=>`<tr><td>${esc(wardName(f.ward))}<div class="muted">${esc(f.at)}</div></td>
+    <td>${esc(f.desc)}<ul class="log">${f.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></td>
+    <td><span class="pill ${f.priority}">${PRI[f.priority]}</span></td><td>${esc(f.assignee||'—')}</td>
+    <td><span class="pill ${STC[f.status]}">${ST[f.status]}</span></td>
+    <td>${f.status==='resolved'?'':`<button class="button small" onclick="addLog('${f.id}')">+ متابعة</button>
+      ${f.status==='open'?`<button class="button small" onclick="setStatus('${f.id}','progress')">بدء الإصلاح</button>`:''}
+      <button class="button small" onclick="setStatus('${f.id}','resolved')">إغلاق</button>`}
+      ${S.user.role==='admin'?`<button class="button small danger" onclick="delFault('${f.id}')">حذف</button>`:''}</td></tr>`).join('');
+  return `<div class="card"><h2>بلاغ عطل جديد</h2><div class="row">
+    <select id="fw">${opts}</select>
+    <input id="fd" placeholder="وصف العطل / النقص" style="flex:1">
+    <select id="fp"><option value="high">أولوية عالية</option><option value="mid" selected>متوسطة</option><option value="low">منخفضة</option></select>
+    <input id="fa" placeholder="مسؤول المتابعة">
+    <button class="button primary" onclick="addFault()">إرسال</button></div></div>
+  <div class="card"><h2>الأعطال</h2>${S.faults.length?`<table><tr><th>الردهة</th><th>الوصف</th><th>الأولوية</th><th>المسؤول</th><th>الحالة</th><th></th></tr>${rows}</table>`:'<p class="muted">لا توجد بلاغات.</p>'}</div>`;
+}
+function addFault(){
+  const desc=document.getElementById('fd').value.trim();if(!desc)return alert('أدخل وصف العطل');
+  S.faults.unshift({id:uid(),ward:document.getElementById('fw').value,desc,priority:document.getElementById('fp').value,
+    assignee:document.getElementById('fa').value.trim(),status:'open',at:now(),log:[`${now()} · بلّغ ${S.user.name}`]});
+  save();render();
+}
+function setStatus(id,st){const f=S.faults.find(x=>x.id===id);f.status=st;f.log.push(`${now()} · ${ST[st]} — ${S.user.name}`);save();render()}
+function addLog(id){const t=prompt('ما الذي تم؟');if(!t)return;S.faults.find(x=>x.id===id).log.push(`${now()} · ${t} — ${S.user.name}`);save();render()}
+function delFault(id){if(confirm('حذف البلاغ؟')){S.faults=S.faults.filter(x=>x.id!==id);save();render()}}
+
+function log(){
+  const rows=S.handovers.map(h=>`<tr><td>${esc(h.at)}</td><td>${esc(wardName(h.ward))}</td><td>${esc(h.by)} ← ${esc(h.to)}</td>
+    <td><span class="pill ${h.checked===h.total?'confirmed':'pending'}">${h.checked}/${h.total}</span>
+    ${h.missing.length?`<div class="muted">ناقص: ${h.missing.map(esc).join('، ')}</div>`:''}${h.notes?`<div class="muted">${esc(h.notes)}</div>`:''}</td></tr>`).join('');
+  return `<div class="card"><div class="row"><h2 style="margin:0;flex:1">سجل التسليم</h2><button class="button small" onclick="exportCSV()">تصدير CSV</button></div>
+    ${S.handovers.length?`<table><tr><th>الوقت</th><th>الردهة</th><th>من ← إلى</th><th>الفحص</th></tr>${rows}</table>`:'<p class="muted">لا يوجد تسليم مسجّل.</p>'}</div>`;
+}
+function exportCSV(){
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const lines=[['الوقت','الردهة','المسلّم','المستلم','المفحوص','الإجمالي','النواقص','ملاحظات'].map(q).join(',')]
+    .concat(S.handovers.map(h=>[h.at,wardName(h.ward),h.by,h.to,h.checked,h.total,h.missing.join(' | '),h.notes].map(q).join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='handovers.csv';a.click();
+}
+
+function admin(){
+  const adm=S.user.role==='admin';
+  const wards=S.wards.map(w=>`<tr><td>${esc(w.name)}</td><td>${esc(w.floor)}</td><td>${adm?`<button class="button small danger" onclick="delWard('${w.id}')">حذف</button>`:''}</td></tr>`).join('');
+  const items=S.items.map((it,i)=>`<tr><td>${esc(it)}</td><td>${adm?`<button class="button small danger" onclick="delItem(${i})">حذف</button>`:''}</td></tr>`).join('');
+  return `${adm?'':'<p class="muted">العرض فقط — التعديل للمسؤول.</p>'}
+  <div class="card"><h2>الردهات والطوابق</h2><table>${wards}</table>
+    ${adm?`<div class="row" style="margin-top:10px"><input id="wn" placeholder="اسم الردهة"><input id="wf" placeholder="الطابق"><button class="button primary small" onclick="addWard()">إضافة</button></div>`:''}</div>
+  <div class="card"><h2>بنود قائمة الفحص</h2><table>${items}</table>
+    ${adm?`<div class="row" style="margin-top:10px"><input id="in" placeholder="بند جديد" style="flex:1"><button class="button primary small" onclick="addItem()">إضافة</button></div>`:''}</div>
+  ${adm?`<div class="card"><h2>البيانات</h2><div class="row"><button class="button small" onclick="backup()">نسخة احتياطية (JSON)</button>
+    <label class="button small">استيراد نسخة<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label>
+    <button class="button small danger" onclick="if(confirm('حذف كل البيانات على هذا الجهاز؟')){localStorage.removeItem(KEY);location.reload()}">مسح كل شيء</button></div>
+    <p class="muted">البيانات محفوظة في متصفح هذا الجهاز فقط. خذ نسخة احتياطية دورياً.</p></div>`:''}`;
+}
+function addWard(){const n=document.getElementById('wn').value.trim();if(!n)return;S.wards.push({id:uid(),name:n,floor:document.getElementById('wf').value.trim()});save();render()}
+function delWard(id){if(confirm('حذف الردهة؟'))S.wards=S.wards.filter(w=>w.id!==id),save(),render()}
+function addItem(){const n=document.getElementById('in').value.trim();if(!n)return;S.items.push(n);save();render()}
+function delItem(i){S.items.splice(i,1);Object.values(S.drafts).forEach(d=>d.checked=d.checked.filter(x=>x!==i).map(x=>x>i?x-1:x));save();render()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='ward-handover-backup.json';a.click()}
+function restore(f){if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.wards)throw 0;S=Object.assign({},DEFAULT,d,{user:S.user});save();render()}catch{alert('ملف غير صالح')}})}
+
+render();
+</script>
+</body>
+</html>
